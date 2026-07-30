@@ -24,4 +24,4 @@ int main() {
     }
 
     return 0;
-} corect this code and give me in binary search
+
