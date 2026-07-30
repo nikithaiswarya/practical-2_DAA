@@ -1,21 +1,33 @@
 #include <iostream>
 using namespace std;
 
-int linearSearch(int arr[], int size, int target) {
-    for (int i = 0; i < size; i++) {
-        if (arr[i] == target) {
-            return i;
+int binarySearch(int arr[], int size, int target) {
+    int low = 0;
+    int high = size - 1;
+
+    while (low <= high) {
+        int mid = low + (high - low) / 2;
+
+        if (arr[mid] == target) {
+            return mid;
+        }
+        else if (arr[mid] < target) {
+            low = mid + 1;
+        }
+        else {
+            high = mid - 1;
         }
     }
+
     return -1;
 }
 
 int main() {
-    int arr[] = {12, 45, 2, 9, 73, 21};
+    int arr[] = {2, 9, 12, 21, 45, 73}; // Sorted array
     int size = sizeof(arr) / sizeof(arr[0]);
     int target = 9;
 
-    int result = linearSearch(arr, size, target);
+    int result = binarySearch(arr, size, target);
 
     if (result != -1) {
         cout << "Element found at index: " << result << endl;
